@@ -1,0 +1,16 @@
+services:
+  chatbot:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - GROQ_API_KEY=${GROQ_API_KEY}
+    volumes:
+      - ./knowledge:/app/knowledge
+      - chroma_data:/app/chroma_db
+      - models_cache:/app/models
+    restart: unless-stopped
+
+volumes:
+  chroma_data:
+  models_cache:
